@@ -3,7 +3,7 @@ package projectnature.content;
 import mindustry.type.Planet;
 import mindustry.type.Weather;
 import mindustry.content.Weathers;
-import projectnature.maps.planet.TerraPlanetGenerator;
+import mindustry.maps.planet.PlanetPlanetGenerator;
 import mindustry.graphics.g3d.SunMesh;
 import mindustry.graphics.g3d.NoiseMesh;
 import mindustry.graphics.g3d.MultiMesh;
@@ -41,7 +41,7 @@ public class PNPlanets {
             alwaysUnlocked = true;
             iconColor = Color.valueOf("545f5b");
 
-            generator = new TerraPlanetGenerator();
+            generator = new PlanetPlanetGenerator();
             defaultEnv = Env.terrestrial | Env.groundOil | Env.groundWater | Env.oxygen;
             allowLaunchToNumbered = true;
             startSector = 132;
