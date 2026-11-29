@@ -36,7 +36,7 @@ public class PNPlanets {
             );
         }};
 
-        // TODO：添加类似埃里克尔的雾效。
+        // TODO: 添加类似埃里克尔的雾效。
         terra = new Planet("terra", sol, 1f, 3) {{
             alwaysUnlocked = true;
             iconColor = Color.valueOf("545f5b");
