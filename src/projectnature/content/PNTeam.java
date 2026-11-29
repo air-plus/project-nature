@@ -14,19 +14,19 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 /**
- * Teams.
+ * 阵营。
  *
  * @author air-plus
  * @version 1.0.0
  */
 public class PNTeam {
-    /** All teams. */
+    /** 全部阵营。 */
     public static Team bioed;
 
     /**
-     * Load all teams.
+     * 加载全部阵营。
      *
-     * @throws RuntimeException - If failed to register team
+     * @throws RuntimeException - 无法注册新阵营时抛出
      * @see setStaticFinalField(Field, Object)
      */
     public static void load() {

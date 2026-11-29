@@ -3,7 +3,7 @@ package projectnature.content;
 import mindustry.type.Planet;
 import mindustry.type.Weather;
 import mindustry.content.Weathers;
-import mindustry.maps.generators.BlankPlanetGenerator;
+import projectnature.maps.planet.TerraPlanetGenerator;
 import mindustry.graphics.g3d.SunMesh;
 import mindustry.graphics.g3d.NoiseMesh;
 import mindustry.graphics.g3d.MultiMesh;
@@ -14,16 +14,16 @@ import mindustry.game.Team;
 import mindustry.world.meta.Env;
 
 /**
- * Planets.
+ * 行星。
  *
  * @author air-plus
  * @version 1.0.0
  */
 public class PNPlanets {
-    /** All planets. */
+    /** 全部行星。 */
     public static Planet sol, terra, luna;
 
-    /** Load all planets. */
+    /** 加载全部行星。 */
     public static void load() {
         sol = new Planet("sol", null, 5f) {{
             accessible = false;
@@ -36,14 +36,15 @@ public class PNPlanets {
             );
         }};
 
-        // TODO: Add Erekir-like fog.
+        // TODO：添加类似埃里克尔的雾效。
         terra = new Planet("terra", sol, 1f, 3) {{
             alwaysUnlocked = true;
             iconColor = Color.valueOf("545f5b");
 
-            generator = new BlankPlanetGenerator();
+            generator = new TerraPlanetGenerator();
             defaultEnv = Env.terrestrial | Env.groundOil | Env.groundWater | Env.oxygen;
-            allowLaunchToNumbered = false;
+            allowLaunchToNumbered = true;
+            startSector = 132;
             defaultCore = PNBlocks.coreArmored;
             landCloudColor = Color.valueOf("e0e0e0").a(0.5f);
             orbitRadius = 100f;
@@ -86,44 +87,6 @@ public class PNPlanets {
                         always = true;
                     }}
                 );
-            };
-        }};
-
-        luna = new Planet("luna", terra, 0.2f, 1) {{
-            alwaysUnlocked = true;
-            iconColor = Color.valueOf("8c8c8c");
-
-            generator = new BlankPlanetGenerator();
-            defaultEnv = Env.space;
-            defaultCore = PNBlocks.coreArmored;
-            hasAtmosphere = false;
-            tidalLock = true;
-            orbitRadius = 3f;
-            camRadius = 0.1f;
-
-            meshLoader = () -> new MultiMesh(
-                new NoiseMesh(
-                    this, 114514, 5, radius,
-                    4, 0.55f, 0.8f, 0.5f,
-                    Color.valueOf("8c8c8c"),
-                    Color.valueOf("4f4f4f"),
-                    3, 0.5f, 1.2f, 0.45f
-                ),
-                new NoiseMesh(
-                    this, 1919810, 5,
-                    radius * 1.02f, 6, 0.6f, 3f, 0.3f,
-                    Color.valueOf("b0b0b0").a(0.35f),
-                    Color.valueOf("3a3a3a").a(0.35f),
-                    4, 0.5f, 2.5f, 0.5f
-                )
-            );
-
-            ruleSetter = r -> {
-                r.waveTeam = Team.crux;
-                r.lighting = true;
-                r.ambientLight = new Color(0f, 0f, 0f, 0.8f);
-                r.solarMultiplier = 1.5f;
-                r.weather.clear();
             };
         }};
     }

@@ -5,13 +5,13 @@ import static mindustry.content.TechTree.node;
 import static mindustry.content.TechTree.nodeProduce;
 
 /**
- * Tech tree.
+ * 科技树。
  *
  * @author air-plus
  * @version 1.0.0
  */
 public class PNTechTree {
-    /** Load all tech tree. */
+    /** 加载科技树。 */
     public static void load() {
         PNPlanets.terra.techTree = nodeRoot("terra", PNBlocks.coreArmored, () -> {
             node(PNBlocks.enhanceMechanicalDrill, () -> {});

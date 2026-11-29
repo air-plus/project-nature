@@ -27,13 +27,13 @@ import mindustry.type.Category;
 import mindustry.content.Liquids;
 
 /**
- * Blocks.
+ * 方块。
  *
  * @author air-plus
  * @version 1.0.0
  */
 public class PNBlocks {
-    /** All blocks. */
+    /** 全部方块。 */
     public static Block
 
     oreSilver, oreIron,
@@ -53,7 +53,7 @@ public class PNBlocks {
 
     coreArmored;
 
-    /** Load all blocks. */
+    /** 加载全部方块。 */
     public static void load() {
         oreSilver = new OreBlock(PNItems.silver) {{
             oreDefault = true;
@@ -173,7 +173,7 @@ public class PNBlocks {
             bridgeReplacement = logisticsDuctBridge;
         }};
 
-        // TODO: Change `PNItems.iron` to expensive material.
+        // TODO: 将 `PNItems.iron` 更换为更加昂贵的材料。
         logisticsUnloader = new Unloader("logistics-unloader") {{
             health = 40;
             size = 1;

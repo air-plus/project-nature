@@ -9,13 +9,13 @@ import projectnature.content.PNPlanets;
 import projectnature.content.PNTechTree;
 
 /**
- * Mod main class.
+ * 模组主类。
  *
  * @author air-plus
  * @version 1.0.0
  */
 public class ProjectNatureMod extends Mod {
-    /** Load all packages. */
+    /** 加载全部包。 */
     @Override
     public void loadContent() {
         PNItems.load();

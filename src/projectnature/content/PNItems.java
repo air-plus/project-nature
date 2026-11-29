@@ -4,18 +4,18 @@ import mindustry.type.Item;
 import arc.graphics.Color;
 
 /**
- * Items.
+ * 物品。
  *
  * @author air-plus
  * @version 1.0.0
  */
 public class PNItems {
-    /** All items. */
+    /** 全部物品。 */
     public static Item
 
     silver, iron;
 
-    /** Load all items. */
+    /** 加载全部物品。 */
     public static void load() {
         silver = new Item("silver", Color.valueOf("c0c0c0")) {{
             hardness = 1;

@@ -9,18 +9,18 @@ import mindustry.graphics.Pal;
 import mindustry.entities.bullet.BulletType;
 
 /**
- * Unit types.
+ * 单位。
  *
  * @author air-plus
  * @version 1.0.0
  */
 public class PNUnitTypes {
-    /** All unit types. */
+    /** 全部单位。 */
     public static UnitType
 
     delta;
 
-    /** Load all unit types. */
+    /** 加载全部单位。 */
     public static void load() {
         delta = new UnitType("delta") {{
             constructor = LegsUnit::create;
