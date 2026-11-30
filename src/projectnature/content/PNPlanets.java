@@ -21,7 +21,7 @@ import mindustry.world.meta.Env;
  */
 public class PNPlanets {
     /** 全部行星。 */
-    public static Planet sol, terra, luna;
+    public static Planet sol, terra;
 
     /** 加载全部行星。 */
     public static void load() {
