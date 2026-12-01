@@ -3,7 +3,6 @@ package projectnature.maps.planet;
 import arc.graphics.Color;
 import arc.math.Mathf;
 import arc.math.geom.Vec3;
-import arc.util.Tmp;
 import arc.util.noise.Simplex;
 import mindustry.maps.generators.PlanetGenerator;
 import mindustry.graphics.Pal;
@@ -41,11 +40,11 @@ public class TerraPlanetGenerator extends PlanetGenerator {
     }
 
     @Override
-    public Color getColor(Vec3 position) {
+    public void getColor(Vec3 position) {
         double n = Simplex.noise3d(
             noiseSeed, colorOctaves, colorPersistence, colorScale,
             5f + position.x, 5f + position.y, 5f + position.z
         );
-        return Tmp.c1.set(color1).lerp(color2, Mathf.clamp((float) n - colorThreshold));
+        out.set(color1).lerp(color2, Mathf.clamp((float) n - colorThreshold));
     }
 }
