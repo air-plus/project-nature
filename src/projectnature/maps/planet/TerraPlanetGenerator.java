@@ -40,7 +40,7 @@ public class TerraPlanetGenerator extends PlanetGenerator {
     }
 
     @Override
-    public void getColor(Vec3 position) {
+    public void getColor(Vec3 position, Color out) {
         double n = Simplex.noise3d(
             noiseSeed, colorOctaves, colorPersistence, colorScale,
             5f + position.x, 5f + position.y, 5f + position.z
