@@ -5,7 +5,7 @@ import arc.math.Mathf;
 import arc.math.geom.Vec3;
 import arc.util.Tmp;
 import arc.util.noise.Simplex;
-import mindustry.maps.planet.PlanetGenerator;
+import mindustry.maps.generators.PlanetGenerator;
 import mindustry.graphics.Pal;
 
 /**

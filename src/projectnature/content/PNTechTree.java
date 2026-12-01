@@ -51,7 +51,5 @@ public class PNTechTree {
                 nodeProduce(PNItems.iron, () -> {});
             });
         });
-
-        PNPlanets.luna.techTree = PNPlanets.terra.techTree;
     }
 }
