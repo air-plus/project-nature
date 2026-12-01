@@ -3,11 +3,11 @@ package projectnature.content;
 import mindustry.type.Planet;
 import mindustry.type.Weather;
 import mindustry.content.Weathers;
-import mindustry.maps.planet.PlanetPlanetGenerator;
 import mindustry.graphics.g3d.SunMesh;
-import mindustry.graphics.g3d.NoiseMesh;
+import mindustry.graphics.g3d.HexMesh;
 import mindustry.graphics.g3d.MultiMesh;
 import mindustry.graphics.g3d.HexSkyMesh;
+import projectnature.maps.planet.TerraPlanetGenerator;
 import arc.graphics.Color;
 import mindustry.graphics.Pal;
 import mindustry.game.Team;
@@ -41,7 +41,7 @@ public class PNPlanets {
             alwaysUnlocked = true;
             iconColor = Color.valueOf("545f5b");
 
-            generator = new PlanetPlanetGenerator();
+            generator = new TerraPlanetGenerator();
             defaultEnv = Env.terrestrial | Env.groundOil | Env.groundWater | Env.oxygen;
             allowLaunchToNumbered = true;
             startSector = 132;
@@ -50,20 +50,7 @@ public class PNPlanets {
             orbitRadius = 100f;
             atmosphereColor = Pal.water;
 
-            meshLoader = () -> new MultiMesh(
-                new NoiseMesh(
-                    this, 114514, 5, radius, 3, 0.5f, 1f, 1f,
-                    Color.valueOf("545f5b"),
-                    Pal.water,
-                    1, 0.5f, 1f, 0.5f
-                ),
-                new NoiseMesh(
-                    this, 1919810, 5, radius, 3, 0.5f, 1f, 1f,
-                    Color.valueOf("545f5b"),
-                    Pal.water,
-                    1, 0.5f, 1f, 0.5f
-                )
-            );
+            meshLoader = () -> new HexMesh(this, 5);
             cloudMeshLoader = () -> new MultiMesh(
                 new HexSkyMesh(
                     this, 114514, 1f, 0.1f, 5,
