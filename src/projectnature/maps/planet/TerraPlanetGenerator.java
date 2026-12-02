@@ -43,7 +43,7 @@ public class TerraPlanetGenerator extends PlanetGenerator {
 
     @Override
     public float getHeight(Vec3 position) {
-        return Mathf.max(rawHeight(position), seaLevel) * magnitude;
+        return Math.max(rawHeight(position), seaLevel) * magnitude;
     }
 
     @Override
