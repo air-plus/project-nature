@@ -17,7 +17,7 @@ public class TerraPlanetGenerator extends PlanetGenerator {
     public int noiseSeed = 114514;
 
     public int octaves = 3;
-    public float persistence = 0.5f, scale = 1f, magnitude = 1f;
+    public float persistence = 0.5f, heightScale = 1f, magnitude = 1f;
 
     public int colorOctaves = 1;
     public float colorPersistence = 0.5f, colorScale = 1f, colorThreshold = 0.5f;
@@ -30,14 +30,14 @@ public class TerraPlanetGenerator extends PlanetGenerator {
 
     float rawHeight(Vec3 position) {
         return (float) Simplex.noise3d(
-            noiseSeed, octaves, persistence, scale,
+            noiseSeed, octaves, persistence, heightScale,
             5f + position.x, 5f + position.y, 5f + position.z
         );
     }
 
     @Override
     public float getHeight(Vec3 position) {
-        return Math.max(rawHeight(position), seaLevel) * magnitude;
+        return Mathf.pow(rawHeight(position), seaLevel) * magnitude;
     }
 
     @Override
