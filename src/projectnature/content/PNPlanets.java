@@ -58,7 +58,7 @@ public class PNPlanets {
                     4, 0.5f, 1.2f, 0.4f
                 ),
                 new HexSkyMesh(
-                    this, 1919810, 1f, 0.15f, 5,
+                    this, 1919810, 1f, 0.2f, 5,
                     Color.valueOf("ffffff").a(0.8f),
                     4, 0.5f, 1.2f, 0.4f
                 )
