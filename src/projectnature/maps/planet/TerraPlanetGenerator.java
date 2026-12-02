@@ -1,7 +1,7 @@
 package projectnature.maps.planet;
 
 import arc.graphics.Color;
-import arc.math.Mathf;
+import arc.math.Math;
 import arc.math.geom.Vec3;
 import arc.util.noise.Simplex;
 import mindustry.maps.generators.PlanetGenerator;
@@ -22,8 +22,11 @@ public class TerraPlanetGenerator extends PlanetGenerator {
     public int colorOctaves = 1;
     public float colorPersistence = 0.5f, colorScale = 1f, colorThreshold = 0.5f;
 
-    public Color color1 = Color.valueOf("545f5b");
-    public Color color2 = Pal.water;
+    public float seaLevel = 0.5f;
+    public float shoreWidth = 0.02f;
+
+    public Color landColor = Color.valueOf("545f5b");
+    public Color oceanColor = Pal.water;
 
     public TerraPlanetGenerator() {}
 
@@ -31,20 +34,21 @@ public class TerraPlanetGenerator extends PlanetGenerator {
         this.noiseSeed = noiseSeed;
     }
 
-    @Override
-    public float getHeight(Vec3 position) {
+    public float rawHeight(Vec3 position) {
         return (float) Simplex.noise3d(
             noiseSeed, octaves, persistence, scale,
             5f + position.x, 5f + position.y, 5f + position.z
-        ) * magnitude;
+        );
+    }
+
+    @Override
+    public float getHeight(Vec3 position) {
+        return Mathf.max(sample(position), seaLevel) * magnitude;
     }
 
     @Override
     public void getColor(Vec3 position, Color out) {
-        double n = Simplex.noise3d(
-            noiseSeed, colorOctaves, colorPersistence, colorScale,
-            5f + position.x, 5f + position.y, 5f + position.z
-        );
-        out.set(color1).lerp(color2, Mathf.clamp((float) n - colorThreshold));
+        float t = Mathf.clamp((sample(position) - seaLevel) / shoreWidth);
+        out.set(oceanColor).lerp(landColor, t);
     }
 }
