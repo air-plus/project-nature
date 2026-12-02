@@ -28,13 +28,7 @@ public class TerraPlanetGenerator extends PlanetGenerator {
     public Color landColor = Color.valueOf("545f5b");
     public Color oceanColor = Pal.water;
 
-    public TerraPlanetGenerator() {}
-
-    public TerraPlanetGenerator(int noiseSeed) {
-        this.noiseSeed = noiseSeed;
-    }
-
-    public float rawHeight(Vec3 position) {
+    float rawHeight(Vec3 position) {
         return (float) Simplex.noise3d(
             noiseSeed, octaves, persistence, scale,
             5f + position.x, 5f + position.y, 5f + position.z

@@ -50,17 +50,17 @@ public class PNPlanets {
             orbitRadius = 100f;
             atmosphereColor = Pal.water;
 
-            meshLoader = () -> new HexMesh(this, 5);
+            meshLoader = () -> new HexMesh(this, 6);
             cloudMeshLoader = () -> new MultiMesh(
                 new HexSkyMesh(
-                    this, 114514, 1f, 0.1f, 5,
-                    Color.valueOf("e0e0e0").a(0.5f),
-                    4, 0.5f, 1.2f, 0.4f
+                    this, 114514, 0.15f, 0.14f, 5,
+                    Color.valueOf("e0e0e0").a(0.8f),
+                    2, 0.42f, 1f, 0.43f
                 ),
                 new HexSkyMesh(
-                    this, 1919810, 1f, 0.2f, 5,
+                    this, 1919810, 0.6f, 0.15f, 5,
                     Color.valueOf("ffffff").a(0.8f),
-                    4, 0.5f, 1.2f, 0.4f
+                    2, 0.42f, 1.2f, 0.45f
                 )
             );
 
