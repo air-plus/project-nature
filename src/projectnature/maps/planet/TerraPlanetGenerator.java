@@ -43,12 +43,12 @@ public class TerraPlanetGenerator extends PlanetGenerator {
 
     @Override
     public float getHeight(Vec3 position) {
-        return Mathf.max(sample(position), seaLevel) * magnitude;
+        return Mathf.max(rawHeight(position), seaLevel) * magnitude;
     }
 
     @Override
     public void getColor(Vec3 position, Color out) {
-        float t = Mathf.clamp((sample(position) - seaLevel) / shoreWidth);
+        float t = Mathf.clamp((rawHeight(position) - seaLevel) / shoreWidth);
         out.set(oceanColor).lerp(landColor, t);
     }
 }
