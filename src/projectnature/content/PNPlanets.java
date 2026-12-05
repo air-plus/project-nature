@@ -25,13 +25,17 @@ public class PNPlanets {
     /** 加载全部行星。 */
     public static void load() {
         sol = new Planet("sol", null, 5f) {{
+            bloom = true;
             accessible = false;
 
             meshLoader = () -> new SunMesh(
-                this, 5, 4, 0.5, 2, 1.5, 1, 1.2f,
-                Color.valueOf("ffaa00"),
-                Color.valueOf("ffdd55"),
-                Color.valueOf("ffffcc")
+                this, 5, 5, 0.3, 1.7, 1.2, 1, 1.1f,
+                Color.valueOf("999999"),
+                Color.valueOf("b3b3b3"),
+                Color.valueOf("cccccc"),
+                Color.valueOf("e0e0e0"),
+                Color.valueOf("f2f2f2"),
+                Color.valueOf("ffffff")
             );
         }};
 
