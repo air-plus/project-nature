@@ -10,7 +10,6 @@ import mindustry.graphics.g3d.HexSkyMesh;
 import projectnature.maps.planet.TerraPlanetGenerator;
 import arc.graphics.Color;
 import mindustry.graphics.Pal;
-import mindustry.game.Team;
 import mindustry.world.meta.Env;
 
 /**
@@ -44,7 +43,9 @@ public class PNPlanets {
             generator = new TerraPlanetGenerator();
             defaultEnv = Env.terrestrial | Env.groundOil | Env.groundWater | Env.oxygen;
             allowLaunchToNumbered = true;
-            startSector = 132;
+            allowLaunchSchematics = true;
+            allowLaunchLoadout = true;
+            startSector = 178;
             defaultCore = PNBlocks.coreArmored;
             landCloudColor = Color.valueOf("e0e0e0").a(0.5f);
             orbitRadius = 100f;
