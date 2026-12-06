@@ -292,7 +292,6 @@ public class PNBlocks {
             ));
 
             unitCapModifier = 16;
-            incinerateNonBuildable = true;
             unitType = PNUnitTypes.delta;
         }};
     }
