@@ -73,6 +73,9 @@ public class PNBlocks {
             requirements(Category.production, ItemStack.with(
                 PNItems.silver, 12
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 50
+            );
 
             tier = 2;
             drillTime = 640;
@@ -86,6 +89,9 @@ public class PNBlocks {
             requirements(Category.turret, ItemStack.with(
                 PNItems.silver, 30
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 150
+            );
 
             ammo(
                 PNItems.silver, new BasicBulletType(2.5f, 11) {{
@@ -125,6 +131,9 @@ public class PNBlocks {
             requirements(Category.distribution, ItemStack.with(
                 PNItems.silver, 4
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 20
+            );
 
             speed = 4f;
         }};
@@ -135,6 +144,9 @@ public class PNBlocks {
             requirements(Category.distribution, ItemStack.with(
                 PNItems.silver, 4
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 20
+            );
 
             speed = 4f;
         }};
@@ -145,6 +157,9 @@ public class PNBlocks {
             requirements(Category.distribution, ItemStack.with(
                 PNItems.silver, 4
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 20
+            );
 
             speed = 4f;
             invert = true;
@@ -156,6 +171,9 @@ public class PNBlocks {
             requirements(Category.distribution, ItemStack.with(
                 PNItems.silver, 6
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 40
+            );
 
             speed = 4f;
             range = 6;
@@ -168,6 +186,9 @@ public class PNBlocks {
             requirements(Category.distribution, ItemStack.with(
                 PNItems.silver, 1
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 10
+            );
 
             speed = 4f;
             bridgeReplacement = logisticsDuctBridge;
@@ -181,6 +202,10 @@ public class PNBlocks {
                 PNItems.silver, 25,
                 PNItems.iron, 30
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 100,
+                PNItems.iron, 120
+            );
 
             speed = 60f / 11f;
             group = BlockGroup.transportation;
@@ -193,6 +218,10 @@ public class PNBlocks {
                 PNItems.silver, 20,
                 PNItems.iron, 10
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 80,
+                PNItems.iron, 40
+            );
 
             itemDuration = 60f;
             powerProduction = 10f;
@@ -207,6 +236,10 @@ public class PNBlocks {
                 PNItems.silver, 2,
                 PNItems.iron, 3
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 20,
+                PNItems.iron, 30
+            );
 
             maxNodes = 10;
             laserRange = 10;
@@ -220,6 +253,10 @@ public class PNBlocks {
                 PNItems.silver, 8,
                 PNItems.iron, 12
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 60,
+                PNItems.iron, 90
+            );
 
             maxNodes = 15;
             laserRange = 20;
@@ -233,6 +270,10 @@ public class PNBlocks {
                 PNItems.silver, 10,
                 PNItems.iron, 5
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 60,
+                PNItems.iron, 30
+            );
 
             powerProduction = 0.12f;
         }};
@@ -244,6 +285,10 @@ public class PNBlocks {
                 PNItems.silver, 80,
                 PNItems.iron, 60
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 400,
+                PNItems.iron, 300
+            );
 
             powerProduction = 1.6f;
         }};
@@ -254,6 +299,9 @@ public class PNBlocks {
             requirements(Category.defense, ItemStack.with(
                 PNItems.silver, 6
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 30
+            );
         }};
 
         silverWallLarge = new Wall("silver-wall-large") {{
@@ -262,6 +310,9 @@ public class PNBlocks {
             requirements(Category.defense, ItemStack.with(
                 PNItems.silver, 24
             ));
+            researchCost = ItemStack.with(
+                PNItems.silver, 100
+            );
         }};
 
         ironWall = new Wall("iron-wall") {{
@@ -270,6 +321,9 @@ public class PNBlocks {
             requirements(Category.defense, ItemStack.with(
                 PNItems.iron, 6
             ));
+            researchCost = ItemStack.with(
+                PNItems.iron, 30
+            );
         }};
 
         ironWallLarge = new Wall("iron-wall-large") {{
@@ -278,6 +332,9 @@ public class PNBlocks {
             requirements(Category.defense, ItemStack.with(
                 PNItems.iron, 24
             ));
+            researchCost = ItemStack.with(
+                PNItems.iron, 100
+            );
         }};
 
         coreArmored = new CoreBlock("core-armored") {{
