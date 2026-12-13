@@ -47,8 +47,8 @@ repositories{
 }
 
 java{
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 dependencies{
@@ -96,7 +96,7 @@ val jarAndroid = tasks.register("jarAndroid"){
         val command = buildList{
             add(d8)
             classpath.forEach{ addAll(listOf("--classpath", it.path)) }
-            addAll(listOf("--min-api", "21"))
+            addAll(listOf("--min-api", "25"))
             addAll(listOf("--output", "${projectName}Android.jar"))
             add("${projectName}Desktop.jar")
         }
