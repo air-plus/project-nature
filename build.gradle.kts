@@ -11,7 +11,7 @@ sourceSets.main{
 // - latest: depend on the latest release of mindustry
 // - be: depend on the very latest commit of mindustry
 // - v<number>: depend on a specific version
-val mindustryVersion = "v160"
+val mindustryVersion = "latest"
 val isWindows = System.getProperty("os.name").lowercase().contains("windows")
 val sdkRoot: String? = System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT")
 val projectName = project.name
@@ -47,8 +47,8 @@ repositories{
 }
 
 java{
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 dependencies{
@@ -96,7 +96,7 @@ val jarAndroid = tasks.register("jarAndroid"){
         val command = buildList{
             add(d8)
             classpath.forEach{ addAll(listOf("--classpath", it.path)) }
-            addAll(listOf("--min-api", "25"))
+            addAll(listOf("--min-api", "21"))
             addAll(listOf("--output", "${projectName}Android.jar"))
             add("${projectName}Desktop.jar")
         }
