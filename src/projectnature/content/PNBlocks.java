@@ -117,7 +117,7 @@ public class PNBlocks {
             }};
             range = 160;
             shoot = new ShootAlternate(3f);
-            rotateSpeed = 10f;
+            rotateSpeed = 5f;
             recoils = 2;
             recoil = 0.2f;
             shootY = 6f;
