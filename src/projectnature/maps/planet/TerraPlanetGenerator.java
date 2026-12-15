@@ -14,10 +14,8 @@ import mindustry.graphics.Pal;
  * @version 1.0.0
  */
 public class TerraPlanetGenerator extends PlanetGenerator {
-    public int noiseSeed = 114514;
-
     public int octaves = 3;
-    public float persistence = 0.5f, heightScale = 1f, magnitude = 1f;
+    public float persistence = 0.5f, heightScale = 1f, heightMult = 1f;
 
     public float seaLevel = 0.5f;
     public float shoreWidth = 0.02f;
@@ -27,14 +25,14 @@ public class TerraPlanetGenerator extends PlanetGenerator {
 
     float rawHeight(Vec3 position) {
         return (float) Simplex.noise3d(
-            noiseSeed, octaves, persistence, heightScale,
+            seed, octaves, persistence, 1f / heightScale,
             5f + position.x, 5f + position.y, 5f + position.z
         );
     }
 
     @Override
     public float getHeight(Vec3 position) {
-        return Mathf.pow(rawHeight(position), seaLevel) * magnitude;
+        return Mathf.pow(rawHeight(position), seaLevel) * heightMult;
     }
 
     @Override

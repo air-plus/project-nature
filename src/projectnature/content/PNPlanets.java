@@ -46,12 +46,12 @@ public class PNPlanets {
 
             generator = new TerraPlanetGenerator();
             defaultEnv = Env.terrestrial | Env.groundOil | Env.groundWater | Env.oxygen;
-            allowLaunchToNumbered = true;
+            allowLaunchToNumbered = false;
             allowLaunchSchematics = true;
             allowLaunchLoadout = true;
             startSector = 178;
             defaultCore = PNBlocks.coreArmored;
-            landCloudColor = Color.valueOf("e0e0e0").a(0.5f);
+            landCloudColor = Color.valueOf("e0e0e0").a(0.8f);
             orbitRadius = 100f;
             atmosphereColor = Pal.water;
             atmosphereRadIn = 0.02f;
