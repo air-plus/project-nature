@@ -19,9 +19,6 @@ public class TerraPlanetGenerator extends PlanetGenerator {
     public int octaves = 3;
     public float persistence = 0.5f, heightScale = 1f, magnitude = 1f;
 
-    public int colorOctaves = 1;
-    public float colorPersistence = 0.5f, colorScale = 1f, colorThreshold = 0.5f;
-
     public float seaLevel = 0.5f;
     public float shoreWidth = 0.02f;
 

@@ -54,6 +54,8 @@ public class PNPlanets {
             landCloudColor = Color.valueOf("e0e0e0").a(0.5f);
             orbitRadius = 100f;
             atmosphereColor = Pal.water;
+            atmosphereRadIn = 0.02f;
+            atmosphereRadOut = 0.3f;
 
             meshLoader = () -> new HexMesh(this, 6);
             cloudMeshLoader = () -> new MultiMesh(
