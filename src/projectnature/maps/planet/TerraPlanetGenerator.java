@@ -20,9 +20,6 @@ public class TerraPlanetGenerator extends PlanetGenerator {
     public float seaLevel = 0.5f;
     public float shoreWidth = 0.02f;
 
-    public Color landColor = Color.valueOf("545f5b");
-    public Color oceanColor = Pal.water;
-
     float rawHeight(Vec3 position) {
         return (float) Simplex.noise3d(
             seed, octaves, persistence, 1f / heightScale,
@@ -38,6 +35,6 @@ public class TerraPlanetGenerator extends PlanetGenerator {
     @Override
     public void getColor(Vec3 position, Color out) {
         float t = Mathf.clamp((rawHeight(position) - seaLevel) / shoreWidth);
-        out.set(oceanColor).lerp(landColor, t);
+        out.set(Pal.water).lerp(Color.valueOf("545f5b"), t);
     }
 }
